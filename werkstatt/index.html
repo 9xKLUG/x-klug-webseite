@@ -24,7 +24,7 @@ h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-si
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pick{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border:2px dashed #cfcfcf;color:var(--muted);text-align:center;font-size:13px;cursor:pointer;overflow:hidden;padding:8px}
 .pick.has{border:0;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px -12px rgba(0,0,0,.3)}
-.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick img,.pick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .pick b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
 input[type=text],input[type=password]{width:100%;height:48px;border:1.5px solid var(--ink);padding:0 14px;font:inherit;border-radius:0;background:#fff}
@@ -55,13 +55,13 @@ details .row button{width:auto;padding:0 16px;height:48px}
 <div class="wrap">
   <a class="mark" href="/"><b>9x</b> KLUG</a>
   <h1>Lösung veröffentlichen</h1>
-  <p class="sub">Rätsel + Lösungsweg hochladen, Link kopieren, fertig.</p>
+  <p class="sub">Rätsel + Lösungsweg (Bild oder Video) hochladen, Link kopieren, fertig.</p>
 
   <div class="step">
     <div class="caps"><span class="no">1</span>Bilder</div>
     <div class="pics">
       <label class="pick" id="pA"><span><b>Rätselbild</b>antippen zum Auswählen</span><input type="file" accept="image/*" id="fA"></label>
-      <label class="pick" id="pW"><span><b>Lösungsweg</b>antippen zum Auswählen</span><input type="file" accept="image/*" id="fW"></label>
+      <label class="pick" id="pW"><span><b>Lösungsweg</b>Bild oder Video (MP4)<br>antippen zum Auswählen</span><input type="file" accept="image/*,video/mp4,video/webm" id="fW"></label>
     </div>
   </div>
 
@@ -95,9 +95,16 @@ details .row button{width:auto;padding:0 16px;height:48px}
   /* ---------- Bilder auswählen ---------- */
   function pick(key,input,box){
     input.addEventListener('change',function(){
-      var f=input.files[0];if(!f)return;files[key]=f;
-      var old=box.querySelector('img');if(old)old.remove();
-      var im=document.createElement('img');im.src=URL.createObjectURL(f);box.insertBefore(im,input);
+      var f=input.files[0];if(!f)return;
+      var vid=/^video\//.test(f.type);
+      if(vid&&key!=='W'){alert('Hier bitte ein Bild wählen.');input.value='';return}
+      if(vid&&!/^video\/(mp4|webm)$/.test(f.type)){alert('Bitte ein Video als MP4 (oder WebM) wählen.');input.value='';return}
+      if(vid&&f.size>25e6){alert('Das Video ist zu groß ('+Math.round(f.size/1e6)+' MB). Bitte höchstens 25 MB.');input.value='';return}
+      files[key]=f;
+      var old=box.querySelector('img,video');if(old)old.remove();
+      var im=document.createElement(vid?'video':'img');im.src=URL.createObjectURL(f);
+      if(vid){im.muted=true;im.loop=true;im.autoplay=true;im.playsInline=true;im.setAttribute('playsinline','');}
+      box.insertBefore(im,input);
       box.classList.add('has');check();
     });
   }
@@ -134,17 +141,24 @@ details .row button{width:auto;padding:0 16px;height:48px}
       });
   }
 
-  /* ---------- Bild verkleinern (720 × 900) ---------- */
+  /* ---------- Bild verkleinern (720 breit, Format bleibt: 4:5 wird 720 × 900, 9:16 wird 720 × 1280) ---------- */
+  /* Video (MP4/WebM): wird unverändert hochgeladen, nur die Maße werden gelesen */
   function convert(file){
+    if(/^video\//.test(file.type))return new Promise(function(res,rej){
+      var v=document.createElement('video');v.preload='metadata';v.muted=true;
+      v.onloadedmetadata=function(){var w=v.videoWidth||720,h=v.videoHeight||1280;res({blob:file,ext:/webm/.test(file.type)?'webm':'mp4',video:true,w:720,h:Math.round(720*h/w)})};
+      v.onerror=function(){rej(new Error('Video konnte nicht gelesen werden. Bitte MP4 verwenden.'))};
+      v.src=URL.createObjectURL(file);
+    });
     return new Promise(function(res,rej){
       var im=new Image();
       im.onload=function(){
-        var W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;
-        var x=c.getContext('2d'),s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;
-        x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+        var W=720,H=Math.round(720*im.height/im.width),c=document.createElement('canvas');c.width=W;c.height=H;
+        var x=c.getContext('2d');
+        x.fillStyle='#fff';x.fillRect(0,0,W,H);x.drawImage(im,0,0,W,H);
         c.toBlob(function(b){
-          if(b&&b.type==='image/webp')return res({blob:b,ext:'webp'});
-          c.toBlob(function(j){j?res({blob:j,ext:'jpg'}):rej(new Error('Bild konnte nicht umgewandelt werden.'))},'image/jpeg',.88);
+          if(b&&b.type==='image/webp')return res({blob:b,ext:'webp',w:W,h:H});
+          c.toBlob(function(j){j?res({blob:j,ext:'jpg',w:W,h:H}):rej(new Error('Bild konnte nicht umgewandelt werden.'))},'image/jpeg',.88);
         },'image/webp',.86);
       };
       im.onerror=function(){rej(new Error('Bild konnte nicht gelesen werden.'))};
@@ -158,7 +172,8 @@ details .row button{width:auto;padding:0 16px;height:48px}
   function cut(src,a,b,what){var i=src.indexOf(a),j=src.indexOf(b,i+1);if(i<0||j<0)throw new Error('Startseite hat sich verändert ('+what+' nicht gefunden). Bitte Claude Bescheid geben.');return src.slice(i,j)}
 
   /* ---------- Seite aus der aktuellen Startseite bauen ---------- */
-  function buildPage(src,title,s,extA,extW,stamp){
+  function buildPage(src,title,s,A,Wg,stamp){
+    var extA=A.ext,extW=Wg.ext;
     var css=cut(src,'<style>','<\/style>','Gestaltung')+'<\/style>';
     css=css.split('url(assets/').join('url(/assets/');
     css=css.replace('<\/style>','.sol-grid{display:grid;gap:28px;margin-top:clamp(36px,5vw,56px)}\n@media (min-width:760px){.sol-grid{grid-template-columns:1fr 1fr;gap:40px}}\n.sol-grid figure{max-width:440px;width:100%;margin:0 auto}\n.sol-grid figcaption{margin-top:14px;color:var(--muted)}\n<\/style>');
@@ -177,8 +192,10 @@ details .row button{width:auto;padding:0 16px;height:48px}
       '<meta name="theme-color" content="#ffffff">\n<meta name="9xklug-stand" content="'+stamp+'">\n'+css+'\n<\/head>\n<body>\n\n'+
       '<header class="top" id="top">\n  <div class="wrap">\n    <a class="mark" href="/"><b>9x<\/b> KLUG<\/a>\n    <nav class="nav caps"><a href="/#raetsel">Rätsel<\/a><a href="/#buch">Buch<\/a><a href="/#kanaele">Kanäle<\/a><\/nav>\n  <\/div>\n<\/header>\n\n<main>\n'+
       '<section id="loesung">\n  <div class="wrap">\n    <div class="sh caps rv"><span class="no">01<\/span>Auflösung<\/div>\n    <div class="blk rv"><h2>'+t+'. <em>Die Auflösung.<\/em><\/h2><\/div>\n    <p class="sub rv">Erst selbst probieren, dann nachschauen.<\/p>\n    <div class="sol-grid">\n'+
-      '      <figure class="rv"><img class="shot" src="aufgabe.'+extA+'" alt="Rätsel: '+t+'" width="720" height="900"><figcaption class="caps">Das Rätsel<\/figcaption><\/figure>\n'+
-      '      <figure class="rv"><img class="shot" src="weg.'+extW+'" alt="Lösungsweg: '+t+'" width="720" height="900"><figcaption class="caps">Der Lösungsweg<\/figcaption><\/figure>\n'+
+      '      <figure class="rv"><img class="shot" src="aufgabe.'+extA+'" alt="Rätsel: '+t+'" width="'+A.w+'" height="'+A.h+'"><figcaption class="caps">Das Rätsel<\/figcaption><\/figure>\n'+
+      (Wg.video
+        ?'      <figure class="rv"><video class="shot" src="weg.'+extW+'" width="'+Wg.w+'" height="'+Wg.h+'" autoplay muted loop playsinline preload="auto" aria-label="Lösungsweg: '+t+'" style="display:block;width:100%;height:auto"><\/video><figcaption class="caps">Der Lösungsweg<\/figcaption><\/figure>\n'
+        :'      <figure class="rv"><img class="shot" src="weg.'+extW+'" alt="Lösungsweg: '+t+'" width="'+Wg.w+'" height="'+Wg.h+'"><figcaption class="caps">Der Lösungsweg<\/figcaption><\/figure>\n')+
       '    <\/div>\n  <\/div>\n<\/section>\n\n'+book+'<\/main>\n\n'+foot+js+'\n\n<script data-goatcounter="https://9xklug.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>\n<\/body>\n<\/html>\n';
   }
 
@@ -194,11 +211,11 @@ details .row button{width:auto;padding:0 16px;height:48px}
     wait('Prüfe, ob es „'+s+'“ schon gibt …');
     api('GET',R+'/contents/'+dir+'?ref='+BRANCH).then(function(ex){
       if(ex&&!confirm('„'+s+'“ gibt es schon. Alte Seite ersetzen?'))throw new Error('abgebrochen');
-      wait('Bilder werden vorbereitet …');
+      wait('Dateien werden vorbereitet …');
       return Promise.all([convert(files.A),convert(files.W),api('GET',R+'/contents/index.html?ref='+BRANCH),api('GET',R+'/git/ref/heads/'+BRANCH),ex]);
     }).then(function(r){
       var A=r[0],W=r[1],home=unb64(r[2].content),ref=r[3],ex=r[4]||[];
-      var html=buildPage(home,title,s,A.ext,W.ext,stamp);
+      var html=buildPage(home,title,s,A,W,stamp);
       wait('Wird hochgeladen …');
       return Promise.all([b64(A.blob),b64(W.blob)]).then(function(d){
         return Promise.all([
