@@ -167,36 +167,25 @@ details .row button{width:auto;padding:0 16px;height:48px}
   }
   function b64(blob){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result.split(',')[1])};r.readAsDataURL(blob)})}
   function b64text(s){var b=new TextEncoder().encode(s),o='';for(var i=0;i<b.length;i+=8192)o+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(o)}
-  function unb64(s){var bin=atob(s.replace(/\n/g,'')),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new TextDecoder().decode(a)}
   function esc(s){return s.replace(/&/g,'&amp;').replace(/\x3c/g,'&lt;').replace(/"/g,'&quot;')}
-  function cut(src,a,b,what){var i=src.indexOf(a),j=src.indexOf(b,i+1);if(i<0||j<0)throw new Error('Startseite hat sich verändert ('+what+' nicht gefunden). Bitte Claude Bescheid geben.');return src.slice(i,j)}
-
-  /* ---------- Seite aus der aktuellen Startseite bauen ---------- */
-  function buildPage(src,title,s,A,Wg,stamp){
-    var extA=A.ext,extW=Wg.ext;
-    var css=cut(src,'<style>','<\/style>','Gestaltung')+'<\/style>';
-    css=css.split('url(assets/').join('url(/assets/');
-    css=css.replace('<\/style>','.sol-grid{display:grid;gap:28px;margin-top:clamp(36px,5vw,56px)}\n@media (min-width:760px){.sol-grid{grid-template-columns:1fr 1fr;gap:40px}}\n.sol-grid figure{max-width:440px;width:100%;margin:0 auto}\n.sol-grid figcaption{margin-top:14px;color:var(--muted)}\n<\/style>');
-    var book=cut(src,'<section class="book" id="buch">','<section id="kanaele">','Buch-Bereich').split('"assets/').join('"/assets/');
-    var foot=cut(src,'<footer>','<script>','Fußzeile').split('href="impressum.html"').join('href="/impressum.html"').split('href="datenschutz.html"').join('href="/datenschutz.html"');
-    var js=cut(src,'<script>','<\/script>','Skript')+'<\/script>';
-    var a=js.indexOf('  /* Rätsel */'),b=js.indexOf('  /* Buchseiten');
-    if(a<0||b<0)throw new Error('Startseite hat sich verändert (Skript-Teile nicht gefunden). Bitte Claude Bescheid geben.');
-    js=js.slice(0,a)+js.slice(b);
-    js=js.replace(/A=window\.A\|\|function\(n\)\{return 'assets\/'\+n\}/,"A=function(n){return '/assets/'+n}");
+  /* ---------- Lösungsseite: nur der Inhalt. Gestaltung, Bücher und Leiste kommen aus /assets/ (seite.css, seite.js, buecher.js) ---------- */
+  function buildPage(title,s,A,Wg,stamp){
     var t=esc(title),url=SITE+'/loesung/'+s+'/';
     return '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+
       '<title>Auflösung: '+t+' – 9x KLUG<\/title>\n'+
       '<meta name="description" content="Auflösung und Lösungsweg zum Rätsel '+t+' von 9x KLUG. Endlich lösbare Probleme.">\n'+
-      '<meta property="og:title" content="Auflösung: '+t+' – 9x KLUG">\n<meta property="og:type" content="website">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+url+'aufgabe.'+extA+'">\n'+
-      '<meta name="theme-color" content="#ffffff">\n<meta name="9xklug-stand" content="'+stamp+'">\n'+css+'\n<\/head>\n<body>\n\n'+
+      '<meta property="og:title" content="Auflösung: '+t+' – 9x KLUG">\n<meta property="og:type" content="website">\n<meta property="og:url" content="'+url+'">\n<meta property="og:image" content="'+url+'aufgabe.'+A.ext+'">\n'+
+      '<meta name="theme-color" content="#ffffff">\n<meta name="9xklug-stand" content="'+stamp+'">\n<link rel="stylesheet" href="/assets/seite.css">\n<\/head>\n<body>\n\n'+
       '<header class="top" id="top">\n  <div class="wrap">\n    <a class="mark" href="/"><b>9x<\/b> KLUG<\/a>\n    <nav class="nav caps"><a href="/#raetsel">Rätsel<\/a><a href="/#buch">Buch<\/a><a href="/#kanaele">Kanäle<\/a><\/nav>\n  <\/div>\n<\/header>\n\n<main>\n'+
-      '<section id="loesung">\n  <div class="wrap">\n    <div class="sh caps rv"><span class="no">01<\/span>Auflösung<\/div>\n    <div class="blk rv"><h2>'+t+'. <em>Die Auflösung.<\/em><\/h2><\/div>\n    <p class="sub rv">Erst selbst probieren, dann nachschauen.<\/p>\n    <div class="sol-grid">\n'+
-      '      <figure class="rv"><img class="shot" src="aufgabe.'+extA+'" alt="Rätsel: '+t+'" width="'+A.w+'" height="'+A.h+'"><figcaption class="caps">Das Rätsel<\/figcaption><\/figure>\n'+
-      (Wg.video
-        ?'      <figure class="rv"><video class="shot" src="weg.'+extW+'" width="'+Wg.w+'" height="'+Wg.h+'" autoplay muted loop playsinline preload="auto" aria-label="Lösungsweg: '+t+'" style="display:block;width:100%;height:auto"><\/video><figcaption class="caps">Der Lösungsweg<\/figcaption><\/figure>\n'
-        :'      <figure class="rv"><img class="shot" src="weg.'+extW+'" alt="Lösungsweg: '+t+'" width="'+Wg.w+'" height="'+Wg.h+'"><figcaption class="caps">Der Lösungsweg<\/figcaption><\/figure>\n')+
-      '    <\/div>\n  <\/div>\n<\/section>\n\n'+book+'<\/main>\n\n'+foot+js+'\n\n<script data-goatcounter="https://9xklug.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>\n<\/body>\n<\/html>\n';
+      '<section class="sol" id="loesung">\n  <div class="wrap">\n    <div class="sh caps rv"><span class="no">01<\/span>Auflösung<\/div>\n    <div class="sol-grid">\n'+
+      '      <div class="sol-kopf rv"><div class="blk"><h2>'+t+'. <em>Die Auflösung.<\/em><\/h2><\/div><p class="sub">Erst selbst probieren, dann nachschauen.<\/p><\/div>\n'+
+      '      <figure class="sol-r rv"><button class="zoom" aria-label="Rätsel groß ansehen"><img class="shot" src="aufgabe.'+A.ext+'" alt="Rätsel: '+t+'" width="'+A.w+'" height="'+A.h+'"><i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4"/><\/svg><\/i><\/button><figcaption class="caps">Das Rätsel<\/figcaption><\/figure>\n'+
+      '      <figure class="sol-w rv">'+(Wg.video
+        ?'<video class="shot" src="weg.'+Wg.ext+'" width="'+Wg.w+'" height="'+Wg.h+'" autoplay muted loop playsinline preload="auto" aria-label="Lösungsweg: '+t+'"><\/video>'
+        :'<img class="shot" src="weg.'+Wg.ext+'" alt="Lösungsweg: '+t+'" width="'+Wg.w+'" height="'+Wg.h+'">')+'<figcaption class="caps">Der Lösungsweg<\/figcaption><\/figure>\n'+
+      '      <aside class="sol-b rv" id="spalte" aria-label="Bücher"><\/aside>\n    <\/div>\n  <\/div>\n<\/section>\n\n<section class="book" id="buch"><\/section>\n<\/main>\n\n'+
+      '<footer><div class="wrap"><div>\n  <span class="mark"><b>9x<\/b> KLUG<\/span>\n  <nav class="caps"><a href="/impressum.html">Impressum<\/a><a href="/datenschutz.html">Datenschutz<\/a><\/nav>\n<\/div><\/div><\/footer>\n\n'+
+      '<script src="/assets/buecher.js"><\/script>\n<script src="/assets/seite.js"><\/script>\n<script data-goatcounter="https://9xklug.goatcounter.com/count" async src="//gc.zgo.at/count.js"><\/script>\n<\/body>\n<\/html>\n';
   }
 
   /* ---------- Veröffentlichen ---------- */
@@ -212,10 +201,10 @@ details .row button{width:auto;padding:0 16px;height:48px}
     api('GET',R+'/contents/'+dir+'?ref='+BRANCH).then(function(ex){
       if(ex&&!confirm('„'+s+'“ gibt es schon. Alte Seite ersetzen?'))throw new Error('abgebrochen');
       wait('Dateien werden vorbereitet …');
-      return Promise.all([convert(files.A),convert(files.W),api('GET',R+'/contents/index.html?ref='+BRANCH),api('GET',R+'/git/ref/heads/'+BRANCH),ex]);
+      return Promise.all([convert(files.A),convert(files.W),api('GET',R+'/git/ref/heads/'+BRANCH),ex]);
     }).then(function(r){
-      var A=r[0],W=r[1],home=unb64(r[2].content),ref=r[3],ex=r[4]||[];
-      var html=buildPage(home,title,s,A,W,stamp);
+      var A=r[0],W=r[1],ref=r[2],ex=r[3]||[];
+      var html=buildPage(title,s,A,W,stamp);
       wait('Wird hochgeladen …');
       return Promise.all([b64(A.blob),b64(W.blob)]).then(function(d){
         return Promise.all([

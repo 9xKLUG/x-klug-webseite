@@ -1,0 +1,30 @@
+/* 9x KLUG: alle Bücher an EINER Stelle.
+   Gilt für Startseite, alle Lösungsseiten und die Buchleiste.
+   Neues Buch: einen weiteren Block { … } in BUECHER ergänzen, Bilder nach assets/ laden. */
+window.BUECHER=[
+  {
+    id:'wortsuche',                       /* kurz, klein, ohne Leerzeichen (für die Klickzählung) */
+    titel:'Wortsuche',                    /* Kurztitel für Leiste und Spalte */
+    name:'9x KLUG Wortsuche – Wörter suchen statt ausrasten',
+    unter:'Wörter suchen statt ausrasten.',
+    link:'https://amzn.eu/d/0jdEn5T4',
+    cover:'cover.webp',coverB:760,coverH:1169,
+    satz:'200 Rätsel mit 2.400 Wörtern. Wörter suchen statt ausrasten.',   /* erscheint ab zwei Büchern */
+    /* ab hier: ausführliche Ansicht, solange es nur ein Buch gibt */
+    bereich:'Das Buch',
+    zeile:'Das Leben ist schwer.<br><em>Wortsuche ein bisschen weniger.</em>',
+    text:[
+      'Warteschleifen, Parkplatzsuche, nervige Kollegen und Menschen, die auf „Allen antworten“ klicken. Der Alltag bietet genug Gründe, die Nerven zu verlieren. Dieses Buch bietet eine bessere Alternative: <strong>Wörter suchen statt ausrasten.</strong>',
+      'Statt dich weiter aufzuregen, suchst du die passenden Wörter im Buchstabengitter. Quer, diagonal oder rückwärts. Ganz ohne Beschwerdeformular.'
+    ],
+    zahlen:[['200','Rätsel'],['2.400','Wörter'],['12','Wörter pro Rätsel']],
+    fazit:'Endlich mal 200 Probleme, bei denen es eine direkte Lösung gibt!',
+    seiten:['seite_1.webp','seite_2.webp','seite_3.webp','seite_4.webp','seite_5.webp','seite_6.webp','seite_7.webp']
+  }
+];
+/* Überschrift des Buchbereichs, sobald es zwei oder mehr Bücher gibt */
+window.BUECHER_BEREICH={
+  bereich:'Die Bücher',
+  zeile:'Das Leben ist schwer.<br><em>Rätsel ein bisschen weniger.</em>',
+  unter:'Endlich lösbare Probleme.'
+};
