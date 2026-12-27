@@ -10,7 +10,7 @@ window.BUECHER=[
     unter:'Wörter suchen statt ausrasten.',
     link:'https://amzn.eu/d/0jdEn5T4',
     cover:'cover.webp',coverB:760,coverH:1169,
-    satz:'200 Rätsel mit 2.400 Wörtern.',   /* erscheint ab zwei Büchern */
+    satz:'200 Rätsel mit 2.400 Wörtern. Quer, diagonal oder rückwärts, ganz ohne Beschwerdeformular.',   /* erscheint ab zwei Büchern */
     /* ab hier: ausführliche Ansicht, solange es nur ein Buch gibt */
     bereich:'Das Buch',
     zeile:'Das Leben ist schwer.<br><em>Wortsuche ein bisschen weniger.</em>',
@@ -25,7 +25,7 @@ window.BUECHER=[
   {
     id:'kinder',
     titel:'Für Kinder',                   /* Kurztitel für Leiste und Spalte */
-    ueber:'9x KLUG – Das Rätselbuch für Kinder',   /* voller Titel über dem Text im Buchbereich (freiwillig, sonst steht dort der Kurztitel) */
+    ueber:'Das Rätselbuch für <em>Kinder</em>',   /* voller Titel über dem Text im Buchbereich (freiwillig, sonst steht dort der Kurztitel) */
     name:'9x KLUG – Das Rätselbuch für Kinder',
     unter:'Über 60 Rätsel ab 9 Jahren.',
     link:'https://www.amazon.de/dp/B0HXYMV14C',
