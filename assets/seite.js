@@ -4,9 +4,14 @@
 
   /* ---------- Bücher: Daten stehen in buecher.js ---------- */
   var B=window.BUECHER||[],M=window.BUECHER_BEREICH||{},zwei=B.length>1;
+  /* Menü: ab zwei Büchern „Bücher“ statt „Buch“, auf allen Seiten */
+  if(zwei)document.querySelectorAll('a[href$="#buch"]').forEach(function(a){if(a.textContent.trim()==='Buch')a.textContent='Bücher'});
+  /* Cover mit verschiedenen Formaten gleich hoch zeigen: höhere Cover werden entsprechend schmaler */
+  var flach=Math.min.apply(null,B.map(function(b){return b.coverH/b.coverB}));
+  function breite(b){return (flach/(b.coverH/b.coverB)).toFixed(4)}
   var PF='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function zu(b,ort){return 'href="'+b.link+'" target="_blank" rel="noopener" data-klick="amazon-'+ort+'-'+b.id+'"'}
-  function cover(b,cls,lazy){return '<img'+(cls?' class="'+cls+'"':'')+' src="'+A(b.cover)+'" alt="Buchcover: '+b.name+'" width="'+b.coverB+'" height="'+b.coverH+'"'+(lazy?' loading="lazy"':'')+'>'}
+  function cover(b,cls,lazy){return '<img'+(cls?' class="'+cls+'"':'')+' src="'+A(b.cover)+'" alt="Buchcover: '+b.name+'" width="'+b.coverB+'" height="'+b.coverH+'" style="--f:'+breite(b)+'"'+(lazy?' loading="lazy"':'')+'>'}
   function kopf(o){return '<div class="sh caps rv"><span class="no">02</span>'+o.bereich+'</div><div class="blk rv"><h2>'+o.zeile+'</h2></div><p class="sub rv">'+o.unter+'</p>'}
   var buch=$('buch'),ort=$('loesung')?'loesung':'startseite';
   if(buch&&B.length===1){

@@ -5,11 +5,12 @@ window.BUECHER=[
   {
     id:'wortsuche',                       /* kurz, klein, ohne Leerzeichen (für die Klickzählung) */
     titel:'Wortsuche',                    /* Kurztitel für Leiste und Spalte */
+    ueber:'Wörter suchen statt <em>ausrasten</em>',   /* Titel im Buchbereich, <em> = orange */
     name:'9x KLUG Wortsuche – Wörter suchen statt ausrasten',
     unter:'Wörter suchen statt ausrasten.',
     link:'https://amzn.eu/d/0jdEn5T4',
     cover:'cover.webp',coverB:760,coverH:1169,
-    satz:'200 Rätsel mit 2.400 Wörtern. Wörter suchen statt ausrasten.',   /* erscheint ab zwei Büchern */
+    satz:'200 Rätsel mit 2.400 Wörtern.',   /* erscheint ab zwei Büchern */
     /* ab hier: ausführliche Ansicht, solange es nur ein Buch gibt */
     bereich:'Das Buch',
     zeile:'Das Leben ist schwer.<br><em>Wortsuche ein bisschen weniger.</em>',

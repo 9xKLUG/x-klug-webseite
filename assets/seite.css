@@ -153,7 +153,8 @@ footer nav a:hover{color:var(--orange)}
 .books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;margin-top:clamp(36px,5vw,56px)}
 @media (min-width:760px){.books{gap:56px 64px}}
 .bk{display:flex;flex-direction:column}
-.bk>img{width:100%;max-width:300px}
+.bk>img{width:calc(100%*var(--f,1));max-width:calc(300px*var(--f,1))}
+.bk h3 em{font-style:normal;color:var(--orange)}
 .bk h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,3vw,34px);line-height:1.14;margin:20px 0 8px}
 .bk p{font-size:15px;line-height:1.5}
 .bk .btns{margin-top:auto;padding-top:8px}
@@ -211,6 +212,7 @@ footer nav a:hover{color:var(--orange)}
 .leiste .go{flex:none;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 14px;background:var(--orange);color:var(--ink);font-size:13px;font-weight:600;letter-spacing:.06em}
 .leiste.zwei a{gap:10px;padding:10px 12px}
 .leiste.zwei a+a{border-left:1px solid #444}
+.leiste.zwei img{width:calc(48px*var(--f,1))}
 .leiste.zwei b{font-size:16px}
 .leiste.zwei small{display:none}
 .leiste.zwei .t{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
