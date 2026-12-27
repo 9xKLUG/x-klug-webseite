@@ -20,6 +20,17 @@ window.BUECHER=[
     zahlen:[['200','Rätsel'],['2.400','Wörter'],['12','Wörter pro Rätsel']],
     fazit:'Endlich mal 200 Probleme, bei denen es eine direkte Lösung gibt!',
     seiten:['seite_1.webp','seite_2.webp','seite_3.webp','seite_4.webp','seite_5.webp','seite_6.webp','seite_7.webp']
+  },
+  {
+    id:'kinder',
+    titel:'Für Kinder',                   /* Kurztitel für Leiste und Spalte */
+    ueber:'9x KLUG – Das Rätselbuch für Kinder',   /* voller Titel über dem Text im Buchbereich (freiwillig, sonst steht dort der Kurztitel) */
+    name:'9x KLUG – Das Rätselbuch für Kinder',
+    unter:'Über 60 Rätsel ab 9 Jahren.',
+    link:'https://www.amazon.de/dp/B0HXYMV14C',
+    cover:'kinder_cover.webp',coverB:760,coverH:1140,
+    satz:'Über 60 Rätsel für Kinder ab 9. 20 Minuten für ein Rätsel statt nach 2 Minuten fertig!',
+    seiten:['kinder_1.webp','kinder_2.webp','kinder_3.webp','kinder_4.webp']
   }
 ];
 /* Überschrift des Buchbereichs, sobald es zwei oder mehr Bücher gibt */

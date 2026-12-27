@@ -19,7 +19,7 @@
       (b.seiten.length?'<div class="pages-h caps rv"><span>Blick ins Buch</span></div><div class="pages rv">'+b.seiten.map(function(f,i){return '<button data-buch="0" data-page="'+i+'" aria-label="Seite '+(i+1)+' ansehen"><img src="'+A(f)+'" alt="" width="900" height="1350" loading="lazy"></button>'}).join('')+'</div>':'')+'</div>';
   }else if(buch&&zwei){
     buch.innerHTML='<div class="wrap">'+kopf(M)+'<div class="books">'+B.map(function(b,i){
-      return '<div class="bk rv">'+cover(b,'shot',true)+'<h3>'+b.titel+'</h3><p>'+b.satz+'</p><div class="btns"><a class="btn" '+zu(b,ort)+'><span><span class="lang">Bei </span>Amazon<span class="lang"> ansehen</span></span> '+PF+'</a>'+
+      return '<div class="bk rv">'+cover(b,'shot',true)+'<h3>'+(b.ueber||b.titel)+'</h3><p>'+b.satz+'</p><div class="btns"><a class="btn" '+zu(b,ort)+'><span><span class="lang">Bei </span>Amazon<span class="lang"> ansehen</span></span> '+PF+'</a>'+
         (b.seiten.length?'<button class="lnk" data-buch="'+i+'" data-page="0"><span>Blick ins Buch</span></button>':'')+'</div></div>'}).join('')+'</div></div>';
   }
 
