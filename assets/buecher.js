@@ -1,7 +1,19 @@
 /* 9x KLUG: alle Bücher an EINER Stelle.
    Gilt für Startseite, alle Lösungsseiten und die Buchleiste.
    Neues Buch: einen weiteren Block { … } in BUECHER ergänzen, Bilder nach assets/ laden. */
+/* Reihenfolge hier = Reihenfolge auf der Seite. Die Buchleiste am Handy zeigt nur die ersten zwei Bücher. */
 window.BUECHER=[
+  {
+    id:'maenner',
+    titel:'Für Männer',
+    ueber:'Für Männer, die gern <em>recht</em> haben',
+    name:'9x KLUG: Das Rätselbuch für Männer, die gern recht haben',
+    unter:'200 Knobel- und Logikrätsel.',
+    link:'https://www.amazon.de/dp/B0HY6KR2LG',
+    cover:'maenner_cover.webp',coverB:760,coverH:1143,
+    satz:'200 Logikrätsel mit eindeutiger Lösung. Sechs Stufen, vom Einsteiger bis zum Neunmalklug.',
+    seiten:['maenner_1.webp','maenner_2.webp','maenner_3.webp','maenner_4.webp']
+  },
   {
     id:'wortsuche',                       /* kurz, klein, ohne Leerzeichen (für die Klickzählung) */
     titel:'Wortsuche',                    /* Kurztitel für Leiste und Spalte */

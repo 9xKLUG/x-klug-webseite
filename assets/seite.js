@@ -23,7 +23,7 @@
       (b.seiten.length?'<button class="lnk" data-buch="0" data-page="0"><span>Blick ins Buch</span></button>':'')+'</div></div></div>'+
       (b.seiten.length?'<div class="pages-h caps rv"><span>Blick ins Buch</span></div><div class="pages rv">'+b.seiten.map(function(f,i){return '<button data-buch="0" data-page="'+i+'" aria-label="Seite '+(i+1)+' ansehen"><img src="'+A(f)+'" alt="" width="900" height="1350" loading="lazy"></button>'}).join('')+'</div>':'')+'</div>';
   }else if(buch&&zwei){
-    buch.innerHTML='<div class="wrap">'+kopf(M)+'<div class="books">'+B.map(function(b,i){
+    buch.innerHTML='<div class="wrap">'+kopf(M)+'<div class="books'+(B.length>2?' drei':'')+'">'+B.map(function(b,i){
       return '<div class="bk rv">'+cover(b,'shot',true)+'<h3>'+(b.ueber||b.titel)+'</h3><p>'+b.satz+'</p><div class="btns"><a class="btn" '+zu(b,ort)+'><span><span class="lang">Bei </span>Amazon<span class="lang"> ansehen</span></span> '+PF+'</a>'+
         (b.seiten.length?'<button class="lnk" data-buch="'+i+'" data-page="0"><span>Blick ins Buch</span></button>':'')+'</div></div>'}).join('')+'</div></div>';
   }
@@ -31,7 +31,7 @@
   /* Lösungsseiten: Bücher rechts neben der Lösung (PC) und Leiste unten (Handy) */
   if($('loesung')&&B.length){
     var sp=$('spalte');
-    if(sp)sp.innerHTML='<div'+(zwei?' class="zwei"':'')+'>'+B.map(function(b){return '<a class="sp" style="display:block" '+zu(b,'spalte')+'>'+cover(b,'shot')+'<b>'+b.titel+'</b><small>'+b.unter+'</small><span class="btn">Amazon '+PF+'</span></a>'}).join('')+'</div>';
+    if(sp)sp.innerHTML='<div'+(zwei?' class="zwei'+(B.length>2?' drei':'')+'"':'')+'>'+B.map(function(b){return '<a class="sp" style="display:block" '+zu(b,'spalte')+'>'+cover(b,'shot')+'<b>'+b.titel+'</b><small>'+b.unter+'</small><span class="btn">Amazon '+PF+'</span></a>'}).join('')+'</div>';
     var L=document.createElement('aside');L.className='leiste'+(zwei?' zwei':'');L.setAttribute('aria-label','Bücher von 9x KLUG');
     L.innerHTML=B.slice(0,2).map(function(b){return '<a '+zu(b,'leiste')+'>'+cover(b)+'<span class="t"><b>'+b.titel+'</b>'+(zwei?'<span class="go">Amazon</span>':'<small>'+b.unter+'</small>')+'</span>'+(zwei?'':'<span class="go">Amazon '+PF+'</span>')+'</a>'}).join('');
     document.body.appendChild(L);

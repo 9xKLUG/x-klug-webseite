@@ -161,6 +161,12 @@ footer nav a:hover{color:var(--orange)}
 .bk .btns{margin-top:auto;padding-top:8px}
 @media (max-width:759px){.bk .btn{width:100%;padding:0 12px;gap:8px;justify-content:center;letter-spacing:.08em}.bk .btn .lang{display:none}.bk .btns{gap:0}}
 
+/* ab drei Büchern: PC drei Spalten, Handy das erste Buch groß in eigener Zeile */
+@media (min-width:760px){.books.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px clamp(24px,4vw,48px)}.books.drei h3{font-size:clamp(22px,2.6vw,30px)}.books.drei .btns{gap:10px 20px}.books.drei .btn{padding:0 18px}}
+@media (min-width:760px) and (max-width:1099px){.books.drei .btn .lang{display:none}}
+@media (max-width:759px){.books.drei>.bk:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto 1fr;column-gap:16px}
+.books.drei>.bk:first-child:nth-last-child(odd)>img{grid-row:1/4}.books.drei>.bk:first-child:nth-last-child(odd)>h3{margin-top:0}}
+
 /* Lösungsseite */
 .sol{padding:clamp(24px,4vw,44px) 0 clamp(56px,8vw,96px)}
 .sol-grid{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:24px 12px}
@@ -200,6 +206,11 @@ footer nav a:hover{color:var(--orange)}
 .sol-b .zwei .sp b{font-size:20px;margin-top:10px}
 .sol-b .zwei .sp small{display:none}
 .sol-b .zwei .sp .btn{height:40px;margin-top:8px}
+@media (min-width:900px){.sol-b>.drei{gap:20px}}
+.sol-b .drei .sp{display:grid!important;grid-template-columns:76px 1fr;grid-template-rows:auto 1fr;column-gap:14px}
+.sol-b .drei .sp img{width:calc(76px*var(--f,1));grid-row:1/3}
+.sol-b .drei .sp b{margin-top:0;font-size:19px}
+.sol-b .drei .sp .btn{height:34px;padding:0 10px;font-size:11px;align-self:end;justify-self:start}
 
 /* Buchleiste unten (Lösungsseiten, Handy und Tablet) */
 .leiste{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--ink);color:#fff;border-top:4px solid var(--orange);padding-bottom:env(safe-area-inset-bottom);transition:transform .35s var(--ease),visibility .35s}
