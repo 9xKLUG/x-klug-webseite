@@ -1,6 +1,7 @@
 /* 9x KLUG: alle Bücher an EINER Stelle.
    Gilt für Startseite, alle Lösungsseiten und die Buchleiste.
    Neues Buch: einen weiteren Block { … } in BUECHER ergänzen, Bilder nach assets/ laden. */
+/* <br class="hd"> in satz = Zeilenumbruch nur am Handy. */
 /* Reihenfolge hier = Reihenfolge auf der Seite. Die Buchleiste am Handy zeigt nur die ersten zwei Bücher. */
 window.BUECHER=[
   {
@@ -11,7 +12,7 @@ window.BUECHER=[
     unter:'200 Knobel- und Logikrätsel.',
     link:'https://www.amazon.de/dp/B0HY6KR2LG',
     cover:'maenner_cover.webp',coverB:760,coverH:1143,
-    satz:'200 Logikrätsel mit eindeutiger Lösung. Sechs Stufen, vom Einsteiger bis zum Neunmalklug.',
+    satz:'200 Logikrätsel mit eindeutiger Lösung. <br class="hd">Sechs Stufen, vom Einsteiger bis zum Neunmalklug.',
     seiten:['maenner_1.webp','maenner_2.webp','maenner_3.webp','maenner_4.webp']
   },
   {
@@ -22,7 +23,7 @@ window.BUECHER=[
     unter:'Wörter suchen statt ausrasten.',
     link:'https://amzn.eu/d/0jdEn5T4',
     cover:'cover.webp',coverB:760,coverH:1169,
-    satz:'200 Rätsel mit 2.400 Wörtern. Quer, diagonal oder rückwärts, ganz ohne Beschwerdeformular.',   /* erscheint ab zwei Büchern */
+    satz:'200 Rätsel mit 2.400 Wörtern. <br class="hd">Quer, diagonal oder rückwärts, ganz ohne Beschwerdeformular.',   /* erscheint ab zwei Büchern */
     /* ab hier: ausführliche Ansicht, solange es nur ein Buch gibt */
     bereich:'Das Buch',
     zeile:'Das Leben ist schwer.<br><em>Wortsuche ein bisschen weniger.</em>',
@@ -42,7 +43,7 @@ window.BUECHER=[
     unter:'Über 60 Rätsel ab 9 Jahren.',
     link:'https://www.amazon.de/dp/B0HXYMV14C',
     cover:'kinder_cover.webp',coverB:760,coverH:1140,
-    satz:'Über 60 Rätsel für Kinder ab 9. 20 Minuten für ein Rätsel statt nach 2 Minuten fertig!',
+    satz:'Über 60 Rätsel für Kinder ab 9. <br class="hd">20 Minuten für ein Rätsel statt nach 2 Minuten fertig!',
     seiten:['kinder_1.webp','kinder_2.webp','kinder_3.webp','kinder_4.webp']
   }
 ];
