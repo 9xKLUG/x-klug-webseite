@@ -84,6 +84,31 @@
   load();
   })();
 
+  /* Logo-Intro bei den Kanälen (nur Startseite): läuft stumm in Endlosschleife, „Ton an“ startet es einmal von vorn mit Musik, danach stumm weiter */
+  if($('intro'))(function(){
+    var I=$('intro'),v=I.querySelector('video'),kb=I.querySelector('button'),tx=kb.querySelector('span'),breit=matchMedia('(min-width:760px)'),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var an=false,fertig=ruhig;
+    function name(){return 'intro_'+(breit.matches?'9x16':'16x9')}
+    function bild(){v.poster=A(name()+(fertig?'_ende':'_start')+'.webp')}
+    function knopf(laut){I.classList.toggle('laut',laut);tx.textContent=laut?'Ton aus':'Ton an'}
+    function datei(){if(!v.getAttribute('src'))v.src=A(name()+'.mp4')}
+    function stumm(){an=false;v.muted=true;v.loop=true;knopf(false)}
+    function ende(){fertig=true;stumm()}
+    function los(){datei();var p=v.play();if(p)p.catch(function(e){if(e.name==='NotAllowedError'){ende();v.removeAttribute('src');v.load();bild()}})}
+    bild();v.loop=true;
+    v.addEventListener('ended',function(){stumm();v.currentTime=0;los()});
+    kb.onclick=function(){
+      if(an){stumm();return}
+      an=true;fertig=false;datei();v.loop=false;v.muted=false;v.currentTime=0;knopf(true);los();
+    };
+    /* Fenster über die Handy-Grenze gezogen: anderes Format laden */
+    breit.addEventListener('change',function(){var lief=!!v.getAttribute('src')&&!fertig;if(v.getAttribute('src')){v.pause();stumm();v.removeAttribute('src');v.load()}bild();if(lief)los()});
+    new IntersectionObserver(function(es){var r=es[es.length-1];
+      if(r.intersectionRatio>=.6){if(!fertig&&v.paused)los()}
+      else if(!r.isIntersecting&&!v.paused)v.pause();
+    },{threshold:[0,.6]}).observe(I);
+  })();
+
   /* ---------- Fenster: Blick ins Buch und Rätsel groß ---------- */
   var KREUZ='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   function pf(d){return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'}
